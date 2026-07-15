@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareGuide · Medical Health Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ============ LEFT SIDEBAR ============ -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-pulse">
+          <svg viewBox="0 0 48 16" class="pulse-icon"><polyline points="0,8 12,8 16,2 20,14 24,8 48,8" /></svg>
+        </span>
+        <span class="brand-name">CareGuide</span>
+      </div>
+
+      <button class="nav-btn nav-btn--primary" id="newChatBtn">
+        <span>+</span> New Chat
+      </button>
+
+      <nav class="nav-list">
+        <button class="nav-btn" id="knowledgeBaseNavBtn">📚 Knowledge Base</button>
+        <button class="nav-btn" id="healthProfileNavBtn">🩺 Health Profile</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>Not a substitute for professional medical advice.</p>
+      </div>
+    </aside>
+
+    <!-- ============ MAIN CHAT AREA ============ -->
+    <main class="main">
+      <header class="main-header">
+        <h1>Medical Health Assistant</h1>
+        <p class="subtitle">Answers are grounded only in your uploaded medical documents.</p>
+      </header>
+
+      <div class="chat-window" id="chatWindow">
+        <div class="welcome" id="welcomeScreen">
+          <span class="pulse-icon-large">
+            <svg viewBox="0 0 48 16"><polyline points="0,8 12,8 16,2 20,14 24,8 48,8" /></svg>
+          </span>
+          <h2>How can I help with your health question today?</h2>
+          <p>Set up your health profile for more personalized answers, grounded in the documents in your knowledge base.</p>
+
+          <div class="suggested-prompts" id="suggestedPrompts">
+            <button class="prompt-chip">What are common symptoms of dehydration?</button>
+            <button class="prompt-chip">How should I manage a mild fever at home?</button>
+            <button class="prompt-chip">What foods should I avoid with my allergies?</button>
+            <button class="prompt-chip">What does my medical history mean for me?</button>
+          </div>
+        </div>
+
+        <div class="messages" id="messages"></div>
+      </div>
+
+      <form class="input-bar" id="chatForm">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Ask a medical question…"
+          autocomplete="off"
+        />
+        <button type="submit" id="sendBtn">Send</button>
+      </form>
+    </main>
+
+    <!-- ============ RIGHT PANEL ============ -->
+    <aside class="right-panel">
+      <div class="panel-card" id="profileCard">
+        <div class="panel-card-header">
+          <h3>Health Profile</h3>
+          <button class="edit-link" id="editProfileBtn">Edit</button>
+        </div>
+        <div class="panel-card-body" id="profileSummary">
+          <p class="empty-state">No profile saved yet. Add your details so answers can be personalized.</p>
+        </div>
+      </div>
+
+      <div class="panel-card" id="knowledgeCard">
+        <div class="panel-card-header">
+          <h3>Knowledge Base</h3>
+        </div>
+        <div class="panel-card-body" id="knowledgeSummary">
+          <p class="empty-state">Loading…</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ============ HEALTH PROFILE MODAL ============ -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Your Health Profile</h3>
+        <button class="modal-close" id="closeModalBtn">&times;</button>
+      </div>
+
+      <form id="profileForm" class="modal-form">
+        <div class="form-row">
+          <label for="age">Age</label>
+          <input type="text" id="age" placeholder="e.g. 34" />
+        </div>
+
+        <div class="form-row">
+          <label for="gender">Gender</label>
+          <input type="text" id="gender" placeholder="e.g. Female" />
+        </div>
+
+        <div class="form-row">
+          <label for="height">Height</label>
+          <input type="text" id="height" placeholder="e.g. 165 cm" />
+        </div>
+
+        <div class="form-row">
+          <label for="weight">Weight</label>
+          <input type="text" id="weight" placeholder="e.g. 60 kg" />
+        </div>
+
+        <div class="form-row">
+          <label for="allergies">Allergies</label>
+          <textarea id="allergies" rows="2" placeholder="e.g. Penicillin, peanuts"></textarea>
+        </div>
+
+        <div class="form-row">
+          <label for="history">Past Medical History</label>
+          <textarea id="history" rows="2" placeholder="e.g. Asthma, seasonal allergies"></textarea>
+        </div>
+
+        <button type="submit" class="save-btn">Save Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
